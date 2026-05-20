@@ -44,7 +44,7 @@ class ImageDownloader:
 
         async with httpx.AsyncClient(
             timeout=self.config.timeout_seconds,
-            proxy=self.config.proxy,
+            proxy=self.config.request_proxy,
             follow_redirects=True,
         ) as client:
             for url in image_urls:

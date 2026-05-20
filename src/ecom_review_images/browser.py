@@ -25,8 +25,9 @@ class BrowserSession:
     async def __aenter__(self) -> BrowserSession:
         self._playwright = await async_playwright().start()
         launch_kwargs = {"headless": self.config.headless}
-        if self.config.proxy:
-            launch_kwargs["proxy"] = {"server": self.config.proxy}
+        if self.config.browser_proxy:
+            launch_kwargs["proxy"] = {"server": self.config.browser_proxy}
+            logger.info("浏览器将使用代理：%s", self.config.browser_proxy)
         self.browser = await self._playwright.chromium.launch(**launch_kwargs)
 
         state_path = self.config.storage_state_path

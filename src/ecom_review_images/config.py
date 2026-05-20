@@ -27,6 +27,9 @@ class RuntimeConfig:
     min_delay_seconds: float = 1.0
     max_delay_seconds: float = 3.0
     proxy: str | None = None
+    browser_proxy: str | None = None
+    request_proxy: str | None = None
+    retry_without_browser_proxy: bool = True
     headless: bool = False
     storage_state_path: Path = Path(".runtime/storage_state.json")
     user_agents: list[str] = field(default_factory=lambda: USER_AGENTS.copy())
@@ -34,6 +37,10 @@ class RuntimeConfig:
     def __post_init__(self) -> None:
         self.output_dir = Path(self.output_dir).expanduser().resolve()
         self.storage_state_path = Path(self.storage_state_path).expanduser().resolve()
+        if self.browser_proxy is None:
+            self.browser_proxy = self.proxy
+        if self.request_proxy is None:
+            self.request_proxy = self.proxy
         if self.max_images <= 0:
             raise ValueError("max_images 必须大于 0")
         if self.min_delay_seconds < 0 or self.max_delay_seconds < self.min_delay_seconds:

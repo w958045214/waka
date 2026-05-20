@@ -19,7 +19,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--out", required=True, help="图片下载输出目录")
     parser.add_argument("--platform", default="jd", choices=["jd"], help="目标电商平台，当前内置 jd")
     parser.add_argument("--max-images", type=int, default=50, help="每款商品最多下载图片数")
-    parser.add_argument("--proxy", default=None, help="代理地址，例如 http://127.0.0.1:7890")
+    parser.add_argument("--proxy", default=None, help="通用代理地址，同时用于浏览器识图和 HTTP 请求，例如 http://127.0.0.1:7890")
+    parser.add_argument("--browser-proxy", default=None, help="仅浏览器/以图搜图使用的代理；不传则沿用 --proxy")
+    parser.add_argument("--request-proxy", default=None, help="仅评价接口和图片下载使用的代理；不传则沿用 --proxy")
+    parser.add_argument("--no-browser-proxy-fallback", action="store_true", help="浏览器代理连接失败时不自动直连重试")
     parser.add_argument("--min-delay", type=float, default=1.0, help="最小请求延迟秒数")
     parser.add_argument("--max-delay", type=float, default=3.0, help="最大请求延迟秒数")
     parser.add_argument("--timeout", type=float, default=20.0, help="请求/浏览器超时秒数")
@@ -45,6 +48,9 @@ async def async_main() -> int:
         min_delay_seconds=args.min_delay,
         max_delay_seconds=args.max_delay,
         proxy=args.proxy,
+        browser_proxy=args.browser_proxy,
+        request_proxy=args.request_proxy,
+        retry_without_browser_proxy=not args.no_browser_proxy_fallback,
         headless=args.headless,
         storage_state_path=Path(args.storage_state),
     )

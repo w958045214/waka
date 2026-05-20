@@ -62,7 +62,7 @@ class JDReviewCrawler:
         try:
             async with httpx.AsyncClient(
                 timeout=self.config.timeout_seconds,
-                proxy=self.config.proxy,
+                proxy=self.config.request_proxy,
                 headers={
                     "User-Agent": random.choice(self.config.user_agents),
                     "Referer": product_url,
@@ -117,7 +117,7 @@ class JDReviewCrawler:
         try:
             async with httpx.AsyncClient(
                 timeout=self.config.timeout_seconds,
-                proxy=self.config.proxy,
+                proxy=self.config.request_proxy,
                 headers={"User-Agent": random.choice(self.config.user_agents)},
                 follow_redirects=True,
             ) as client:

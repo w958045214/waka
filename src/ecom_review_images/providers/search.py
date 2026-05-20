@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
 from ..browser import BrowserSession
-from ..exceptions import ImageSearchError
+from ..exceptions import ImageSearchError, ProxyConnectionError
 from .base import SearchCandidate
 
 logger = logging.getLogger(__name__)
@@ -80,6 +80,10 @@ class BaiduGraphSearchProvider:
         except ImageSearchError:
             raise
         except Exception as exc:
+            if "ERR_PROXY_CONNECTION_FAILED" in str(exc):
+                raise ProxyConnectionError(
+                    "浏览器无法连接代理服务器。请确认代理已启动；若在 Docker/远程环境中运行，127.0.0.1 指向运行容器/主机自身，可能需要改用 host.docker.internal 或局域网 IP。"
+                ) from exc
             raise ImageSearchError(f"识图失败：{exc}") from exc
         finally:
             await page.close()

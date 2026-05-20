@@ -17,5 +17,9 @@ class ReviewParseError(EcomImageToolError):
     """商品评价解析失败。"""
 
 
+class ProxyConnectionError(ImageSearchError):
+    """代理服务器不可连接导致浏览器或网络请求失败。"""
+
+
 class NoReviewImagesError(EcomImageToolError):
     """评价区没有可下载图片。"""

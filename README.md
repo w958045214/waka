@@ -81,6 +81,18 @@ ecom-review-images \
 ecom-review-images --image /abs/path/product.png --out ./downloads --platform jd --proxy http://127.0.0.1:7890
 ```
 
+代理可按用途拆分：
+
+```bash
+# 浏览器识图直连，仅评价接口和图片下载走代理
+ecom-review-images --image /abs/path/product.png --out ./downloads --platform jd --request-proxy http://127.0.0.1:7890
+
+# 浏览器识图和 HTTP 请求使用不同代理
+ecom-review-images --image /abs/path/product.png --out ./downloads --platform jd --browser-proxy http://127.0.0.1:7890 --request-proxy http://127.0.0.1:7891
+```
+
+如果出现 `ERR_PROXY_CONNECTION_FAILED`，工具会默认让浏览器识图改为直连自动重试一次，评价接口和下载仍使用 `--request-proxy`/`--proxy`。若在 Docker 或远程环境运行，请注意 `127.0.0.1` 指向运行程序的容器/主机自身，可能需要改用 `host.docker.internal` 或宿主机局域网 IP。可通过 `--no-browser-proxy-fallback` 禁止自动直连重试。
+
 ## 当前支持范围
 
 - 以图搜图：百度识图网页上传（Playwright）。页面结构可能变化，若上传控件/结果选择器变化，需要更新 `BaiduGraphSearchProvider` 中的选择器。
